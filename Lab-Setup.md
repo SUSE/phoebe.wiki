@@ -2,7 +2,7 @@
 
 ## Overview
 
-The setup consists of 2 workstations (`david` and `benjamin`), both installed with network interface card Intel Corporation Ethernet Server Adapter X520-2 \[8086:000c\] (the SFP+ module is from Finisar), and connected directly with optical fiber. The subnet used is 192.168.2.0/24, where `benjamin` is 192.168.2.1 and `david` is 192.168.2.2.
+The lab is currently hosted in SUSE Taipei office, where the setup consists of 2 workstations (`david` and `benjamin`), both installed with network interface card Intel Corporation Ethernet Server Adapter X520-2 \[8086:000c\] (the SFP+ module is from Finisar), and connected directly with optical fiber. The subnet used is 192.168.2.0/24, where `benjamin` is 192.168.2.1 and `david` is 192.168.2.2.
 
 `benjamin` is the traffic generating machine, on which we run TREX, the traffic generator. `david` is the machine under test, on which we run Nginx to serve HTTP traffic, simulating a real-work server.
 
