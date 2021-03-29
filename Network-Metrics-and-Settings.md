@@ -3,11 +3,48 @@ This note is a **work in progress**. It attempt to document the metrics and sett
 This may also interest the Service Reliability or DevOps community.
 
 
-## Metrics
+## Definitions
+
+### Metrics
 
 Metrics refers to numbers (usually counter) that changes when certain event happens.
 
-These reflect current status of the system.
+These reflect current status of the current system and other systems it is interacting with.
+
+### Settings
+
+Settings refers to values (usually some integer) that can be changed to alter run-time behavior.
+
+Most of the time they are the input to functions/methods that operating system calls when responding to an event.
+
+### Performance
+
+There is a variety of meaning when it comes to performance, it may refer to *throughput*, *latency* and various form of them (*time-to-first-byte* and *first meaningful paint* are both latency). It really depends on the business requirement to determine what is best performance metric.
+
+Unfortunately, for Phoebe we need to be as general as we can, and relying only of metric the operation system provide, this means result of tuning may not match the user's expectation.
+
+### Application
+
+Application refers to one of more processes that serves the same goal, for example, PostgreSQL may need to run multiple process
+
+```
+$ ps auxww | grep ^postgres
+postgres  15551  0.0  0.1  57536  7132 pts/0    S    18:02   0:00 postgres -i
+postgres  15554  0.0  0.0  57536  1184 ?        Ss   18:02   0:00 postgres: background writer
+postgres  15555  0.0  0.0  57536   916 ?        Ss   18:02   0:00 postgres: checkpointer
+postgres  15556  0.0  0.0  57536   916 ?        Ss   18:02   0:00 postgres: walwriter
+postgres  15557  0.0  0.0  58504  2244 ?        Ss   18:02   0:00 postgres: autovacuum launcher
+postgres  15558  0.0  0.0  17512  1068 ?        Ss   18:02   0:00 postgres: stats collector
+postgres  15582  0.0  0.0  58772  3080 ?        Ss   18:04   0:00 postgres: joe runbug 127.0.0.1 idle
+postgres  15606  0.0  0.0  58772  3052 ?        Ss   18:07   0:00 postgres: tgl regression [local] SELECT waiting
+postgres  15610  0.0  0.0  58772  3056 ?        Ss   18:07   0:00 postgres: tgl regression [local] idle in transaction
+```
+
+All these process is said to belong to the PostgreSQL application.
+
+It is probably easier to identify them through PGID or even better, CGroup.
+
+## Metrics
 
 ### System Level
 
@@ -188,10 +225,6 @@ Using `getsockopt()` with `SO_INCOMING_CPU` allows us to find out which CPU last
 
 ## Settings
 
-Settings refers to values (usually some integer) that can be changed to alter run-time behavior.
-
-Most of the time they are the input to functions/methods that operating system calls when responding to an event.
-
 ### System Level
 
 ### Device/Interface Level
@@ -311,35 +344,6 @@ $ cat /proc/softirq
 ```
 
 ## Feature Engineering
-
-## Definitions
-
-### Performance
-
-There is a variety of meaning when it comes to performance, it may refer to *throughput*, *latency* and various form of them (*time-to-first-byte* and *first meaningful paint* are both latency). It really depends on the business requirement to determine what is best performance metric.
-
-Unfortunately, for Phoebe we need to be as general as we can, and relying only of metric the operation system provide, this means result of tuning may not match the user's expectation.
-
-### Application
-
-Application refers to one of more processes that serves the same goal, for example, PostgreSQL may need to run multiple process
-
-```
-$ ps auxww | grep ^postgres
-postgres  15551  0.0  0.1  57536  7132 pts/0    S    18:02   0:00 postgres -i
-postgres  15554  0.0  0.0  57536  1184 ?        Ss   18:02   0:00 postgres: background writer
-postgres  15555  0.0  0.0  57536   916 ?        Ss   18:02   0:00 postgres: checkpointer
-postgres  15556  0.0  0.0  57536   916 ?        Ss   18:02   0:00 postgres: walwriter
-postgres  15557  0.0  0.0  58504  2244 ?        Ss   18:02   0:00 postgres: autovacuum launcher
-postgres  15558  0.0  0.0  17512  1068 ?        Ss   18:02   0:00 postgres: stats collector
-postgres  15582  0.0  0.0  58772  3080 ?        Ss   18:04   0:00 postgres: joe runbug 127.0.0.1 idle
-postgres  15606  0.0  0.0  58772  3052 ?        Ss   18:07   0:00 postgres: tgl regression [local] SELECT waiting
-postgres  15610  0.0  0.0  58772  3056 ?        Ss   18:07   0:00 postgres: tgl regression [local] idle in transaction
-```
-
-All these process is said to belong to the PostgreSQL application.
-
-It is probably easier to identify them through PGID or even better, CGroup.
 
 ## Reference
 
